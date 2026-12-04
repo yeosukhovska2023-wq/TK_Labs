@@ -109,7 +109,7 @@ padding: 10px;
 @keyframes pulse {
     from { transform: scale(1); }
     to   { transform: scale(1.1); }
-    50% { opacity: 0.6; color: rgb(226, 43, 202); }
+    50% { opacity: 0.6; color: rgb(238, 42, 212); }
 }
 footer{
     color: #f4f4f4;
