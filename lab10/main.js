@@ -1,39 +1,41 @@
-let n = Number(prompt("Enter a number: "));
-if (n > 0 && Number.isInteger(n)) {
-    let romb = "";}
-else {
-    alert("Please enter a positive integer.");
-}
-for (let i = 1; i <= n; i++) {
-    let row = "\u00A0".repeat(n-i);
-    for (let j = 1; j <= i; j++) {
-        row += j;
-    }
-    for (let j = i-1; j >= 1; j--) {
-        row += j;
-    }
-    console.log(row);
-}
-for (let i = n-1; i >= 1; i--) {
-    let row = "\u00A0".repeat(n-i);
-    for (let j = 1; j <= i; j++) {
-        row += j;
-    }
-    for (let j = i-1; j >= 1; j--) {
-        row += j;
-    }
-    console.log(row);
-}
+let n = Number(prompt("Введіть число:"));
 
-let n2 = Number(prompt("Enter a number 2: "));
-let sum = 0;
-let a = "";
-if (n2 > 0 && Number.isInteger(n2)) {
-    for (let i = 1; i <= n2; i++) {
-        sum += i;
-    }
-    a = "Sum of numbers from 1 to " + n2 + " is: " + sum;
-    alert(a);
+if (n > 0 && Number.isInteger(n)) {
+  for (let i = 1; i <= n; i++) {
+    let row = " ".repeat(n - i);
+    for (let j = 1; j <= i; j++) row += j;
+    for (let j = i - 1; j >= 1; j--) row += j;
+    console.log(row);
+  }
+
+  for (let i = n - 1; i >= 1; i--) {
+    let row = " ".repeat(n - i);
+    for (let j = 1; j <= i; j++) row += j;
+    for (let j = i - 1; j >= 1; j--) row += j;
+    console.log(row);
+  }
 } else {
-    alert("Please enter a positive integer.");
+  alert("Введіть ціле додатне число.");
+}
+let n1 = Number(prompt("Введіть n:"));
+let sum = 0;
+let row = "";
+for (let i = 1; i <= n; i++) {
+  sum += 1 / i;
+  row += i === 1 ? "1" : " + 1/" + i;
+}
+console.log("Ряд: " + row);
+console.log("Сума S = " + sum);
+
+let secret = Math.floor(Math.random() * 20) + 1;
+let guess = 0;
+while (guess !== secret) {
+  guess = Number(prompt("Вгадайте число від 1 до 20:"));
+  if (guess < secret) {
+    alert("Більше");
+  } else if (guess > secret) {
+    alert("Менше");
+  } else {
+    alert("Вітаю! Ви вгадали число " + secret);
+  }
 }
