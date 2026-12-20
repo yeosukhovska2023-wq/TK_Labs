@@ -21,3 +21,24 @@ const d = Number(prompt("Введіть степінь:"));
 const power = (c, d) => c ** d;
 console.log(power(c, d));
 
+const n1 = Number(prompt("Введіть ціле число:"));
+function harmonicSeries(n) {
+  if (n <= 0) return 0;
+  if (n === 1) return 1;
+  return 1 / n + harmonicSeries(n - 1);
+}
+console.log(harmonicSeries(n1));
+
+const multiplier = Number(prompt("Введіть множник:"));
+const value = Number(prompt("Введіть число:"));
+const createMultiplier = (multiplier) => (number) => number * multiplier;
+const multiplyBy = createMultiplier(multiplier);
+console.log(multiplyBy(value));
+
+function processSet(set, callback) {
+  set.forEach(element => {
+    callback(element);
+  });
+}
+const numbers = new Set([1, 2, 3, 4]);
+processSet(numbers, value => console.log(value * 2));
